@@ -1,0 +1,184 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sora:      'Sora', sans-serif;
+  --font-manrope:   'Manrope', sans-serif;
+  --font-jetbrains: 'JetBrains Mono', monospace;
+  --orange:      #F47B20;
+  --orange-dark: #D4611A;
+  --orange-bg:   #FEF3EA;
+  --bg:        #FAFAFA;
+  --bg-white:  #FFFFFF;
+  --surface:   #F5F5F5;
+  --border:    #E5E5E5;
+  --border-md: #D4D4D4;
+  --text-primary:   #141414;
+  --text-secondary: #525252;
+  --text-tertiary:  #A3A3A3;
+}
+
+/* ── Dark mode ── */
+.dark {
+  --bg:        #0A0A0A;
+  --bg-white:  #141414;
+  --surface:   #1C1C1C;
+  --border:    #2A2A2A;
+  --border-md: #404040;
+  --text-primary:   #F5F5F5;
+  --text-secondary: #A3A3A3;
+  --text-tertiary:  #525252;
+  --orange-bg: #2A1500;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body {
+  font-family: var(--font-manrope);
+  background-color: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+::selection { background: rgba(244,123,32,0.15); color: var(--orange-dark); }
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 2px; }
+h1,h2,h3,h4,h5,h6 { font-family: var(--font-sora); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: var(--text-primary); }
+
+@layer components {
+  .btn-primary { @apply inline-flex items-center gap-2 px-6 py-3 bg-orange-500 text-white font-medium text-sm rounded-lg transition-all duration-200 hover:bg-orange-600 active:scale-[0.98] shadow-orange hover:shadow-orange-lg; font-family: var(--font-manrope); }
+  .btn-secondary { @apply inline-flex items-center gap-2 px-6 py-3 bg-white text-grey-800 font-medium text-sm rounded-lg border border-grey-200 transition-all duration-200 hover:border-orange-400 hover:text-orange-500 active:scale-[0.98]; font-family: var(--font-manrope); }
+  .btn-ghost { @apply inline-flex items-center gap-2 px-5 py-2.5 text-grey-600 font-medium text-sm rounded-lg transition-all duration-200 hover:bg-grey-100 hover:text-grey-900 active:scale-[0.98]; font-family: var(--font-manrope); }
+  .card { background: var(--bg-white); @apply rounded-xl border shadow-card transition-all duration-300 hover:shadow-card-hover; border-color: var(--border); }
+  .card:hover { border-color: var(--border-md); }
+  .card-flat { background: var(--surface); @apply rounded-xl border; border-color: var(--border); }
+  .section-label { @apply inline-block text-orange-500 text-xs font-semibold tracking-widest uppercase mb-3; font-family: var(--font-jetbrains); }
+  .section-title { @apply text-3xl md:text-4xl font-bold mb-4; font-family: var(--font-sora); letter-spacing: -0.03em; color: var(--text-primary); }
+  .section-sub { font-size: 1rem; line-height: 1.7; max-width: 36rem; color: var(--text-secondary); }
+  .input-field { width: 100%; padding: 0.75rem 1rem; background: var(--surface); border: 1px solid var(--border); color: var(--text-primary); border-radius: 0.5rem; font-size: 0.875rem; outline: none; transition: border-color 0.2s; font-family: var(--font-manrope); }
+  .input-field::placeholder { color: var(--text-tertiary); }
+  .input-field:focus { border-color: #F47B20; box-shadow: 0 0 0 3px rgba(244,123,32,0.1); }
+  .tag { @apply inline-block text-2xs font-semibold tracking-wider uppercase px-2.5 py-1 rounded-md; background: var(--surface); color: var(--text-secondary); border: 1px solid var(--border); font-family: var(--font-jetbrains); }
+  .tag-orange { @apply inline-block text-2xs font-semibold tracking-wider uppercase px-2.5 py-1 rounded-md bg-orange-50 text-orange-600 border border-orange-100; font-family: var(--font-jetbrains); }
+  .divider { @apply w-10 h-0.5 bg-orange-400 rounded-full my-5; }
+  .section-bg { background: var(--bg); }
+  .section-bg-alt { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+}
+
+.animate-in { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
+.animate-in.visible { opacity: 1; transform: none; }
+.delay-100 { transition-delay: 0.10s; }
+.delay-200 { transition-delay: 0.20s; }
+.delay-300 { transition-delay: 0.30s; }
+
+.ticker-wrap { overflow: hidden; position: relative; }
+.ticker-wrap::before, .ticker-wrap::after { content: ''; position: absolute; top: 0; bottom: 0; width: 80px; z-index: 2; pointer-events: none; }
+.ticker-wrap::before { left: 0; background: linear-gradient(90deg, var(--bg-white), transparent); }
+.ticker-wrap::after { right: 0; background: linear-gradient(-90deg, var(--bg-white), transparent); }
+.ticker-inner { display: flex; width: max-content; animation: ticker 35s linear infinite; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+
+.progress-bar { position: fixed; top: 0; left: 0; height: 2px; background: linear-gradient(90deg, #F47B20, #F89A4A); z-index: 9999; transition: width 0.15s linear; }
+.skill-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, #F47B20, #F89A4A); width: 0; transition: width 1.4s cubic-bezier(0.4,0,0.2,1); }
+
+/* page transition */
+.page-enter { animation: fadeUp 0.4s ease forwards; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:none; } }
+
+/* ═══ DARK MODE — Tailwind class overrides ═══════════════════════════
+   These rules make ALL Tailwind bg/text/border classes respond to dark mode
+   without needing to change every component individually.
+*/
+.dark { color-scheme: dark; }
+
+/* Backgrounds */
+.dark .bg-white       { background-color: var(--bg-white) !important; }
+.dark .bg-grey-50     { background-color: var(--surface)  !important; }
+.dark .bg-grey-100    { background-color: var(--surface)  !important; }
+.dark .bg-grey-150    { background-color: var(--surface)  !important; }
+
+/* Text */
+.dark .text-grey-950,
+.dark .text-grey-900  { color: var(--text-primary)   !important; }
+.dark .text-grey-800,
+.dark .text-grey-700  { color: var(--text-primary)   !important; }
+.dark .text-grey-600,
+.dark .text-grey-500  { color: var(--text-secondary) !important; }
+.dark .text-grey-400,
+.dark .text-grey-300  { color: var(--text-tertiary)  !important; }
+
+/* Borders */
+.dark .border-grey-150,
+.dark .border-grey-200,
+.dark .border-grey-300 { border-color: var(--border) !important; }
+
+/* Cards & surfaces */
+.dark .card           { background: var(--bg-white)  !important; border-color: var(--border) !important; }
+.dark .card-flat      { background: var(--surface)   !important; border-color: var(--border) !important; }
+.dark .section-bg     { background: var(--bg)        !important; }
+.dark .section-bg-alt { background: var(--surface)   !important; border-color: var(--border) !important; }
+
+/* Inputs */
+.dark .input-field {
+  background: var(--surface)  !important;
+  border-color: var(--border) !important;
+  color: var(--text-primary)  !important;
+}
+
+/* Tags */
+.dark .tag {
+  background: var(--surface)     !important;
+  border-color: var(--border)    !important;
+  color: var(--text-secondary)   !important;
+}
+
+/* Ticker fade masks */
+.dark .ticker-wrap::before { background: linear-gradient(90deg,  var(--bg-white), transparent) !important; }
+.dark .ticker-wrap::after  { background: linear-gradient(-90deg, var(--bg-white), transparent) !important; }
+
+/* Pricing & specific card patterns */
+.dark .ring-orange-200  { --tw-ring-color: rgba(244,123,32,0.3); }
+.dark .border-orange-300 { border-color: rgba(244,123,32,0.5) !important; }
+
+/* Shadows soften in dark */
+.dark .shadow-card      { box-shadow: 0 1px 3px rgba(0,0,0,0.3) !important; }
+.dark .shadow-card-hover { box-shadow: 0 8px 24px rgba(0,0,0,0.4) !important; }
+
+/* ══ Additional dark mode fixes ══════════════════════════ */
+/* Dropdowns / selects */
+.dark select option { background: var(--bg-white); color: var(--text-primary); }
+.dark select optgroup { background: var(--surface); color: var(--text-tertiary); }
+
+/* Pricing card ring */
+.dark .ring-orange-300 { --tw-ring-color: rgba(244,123,32,0.4); }
+
+/* Video modal + confirmation slips */
+.dark .bg-green-50  { background-color: rgba(34,197,94,0.08)  !important; }
+.dark .border-green-200 { border-color: rgba(34,197,94,0.25) !important; }
+.dark .text-green-700 { color: #4ade80 !important; }
+
+/* Cards that use explicit white backgrounds */
+.dark [style*="background: white"],
+.dark [style*="background: #fff"],
+.dark [style*="background: #ffffff"],
+.dark [style*="background:#fff"],
+.dark [style*="background:#ffffff"] {
+  background: var(--bg-white) !important;
+}
+
+/* Section backgrounds that use inline white */
+.dark [style*="background: 'white'"] { background: var(--bg-white) !important; }
+
+/* Hero grid background lines */
+.dark .hero-grid-bg { opacity: 0.2; }
+
+/* Ticker masks */
+.dark .ticker-wrap::before { background: linear-gradient(90deg, var(--bg-white), transparent) !important; }
+.dark .ticker-wrap::after  { background: linear-gradient(-90deg, var(--bg-white), transparent) !important; }
+
+/* QR code always stays white background (needed for scanning) */
+.dark .qr-white-bg { background: white !important; }

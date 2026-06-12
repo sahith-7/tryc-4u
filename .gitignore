@@ -1,0 +1,24 @@
+# Dependencies — never push these
+node_modules/
+.npm
+
+# Next.js build output
+.next/
+out/
+
+# Environment files — NEVER push to GitHub
+.env
+.env.local
+.env.development
+.env.production
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Large video files — add manually to server
+public/videos/*.mp4
